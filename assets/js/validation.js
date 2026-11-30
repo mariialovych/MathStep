@@ -344,7 +344,6 @@ const FIELDS = [
    * ------------------------------------------------------------------ */
 
   function init() {
-    console.log('Скрипт валідації запущено!');
     // Спочатку шукаємо форму за id, інакше беремо форму, у якій лежить поле
     let form = document.getElementById('feedbackForm');
     const scope = form || document;

@@ -5,7 +5,8 @@
 document.addEventListener("DOMContentLoaded", function () {
   // ===== Swiper — слайдер відгуків =====
   if (typeof Swiper !== "undefined" && document.querySelector(".reviews-swiper")) {
-    new Swiper(".reviews-swiper", {
+    const reviewsEl = document.querySelector(".reviews-swiper");
+    const reviewsSwiper = new Swiper(reviewsEl, {
       slidesPerView: 1,
       spaceBetween: 24,
       loop: true,
@@ -29,6 +30,18 @@ document.addEventListener("DOMContentLoaded", function () {
         1024: { slidesPerView: 3, spaceBetween: 24 }, // десктопи
       },
     });
+
+    // Доступність (ЛР №12): зупиняємо автогортання,
+    // коли фокус з клавіатури всередині слайдера,
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reviewsEl.addEventListener("focusin", () => reviewsSwiper.autoplay.stop());
+    reviewsEl.addEventListener("focusout", (e) => {
+      if (!reduceMotion && !reviewsEl.contains(e.relatedTarget)) reviewsSwiper.autoplay.start();
+    });
+    // і зовсім вимикаємо, якщо в системі ввімкнено «Зменшити рух».
+    if (reduceMotion) {
+      reviewsSwiper.autoplay.stop();
+    }
   }
 
   // ===== Fancybox — галерея =====

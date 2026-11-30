@@ -122,3 +122,26 @@
     display: none !important;
   }
 }
+
+/* ===== Доступність (ЛР №12) ===== */
+/* Більша зона натискання для крапок пагінації слайдера (видима крапка лишається маленькою) */
+.reviews-pagination .swiper-pagination-bullet {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  margin: 0 10px !important;
+}
+
+.reviews-pagination .swiper-pagination-bullet::after {
+  content: "";
+  position: absolute;
+  inset: -10px; /* зона дотику ≈ 32×32 px */
+}
+
+/* Видимий фокус для крапок і стрілок слайдера */
+.reviews-pagination .swiper-pagination-bullet:focus-visible,
+.reviews-nav-prev:focus-visible,
+.reviews-nav-next:focus-visible {
+  outline: 2px solid #1B315A;
+  outline-offset: 3px;
+}
