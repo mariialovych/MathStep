@@ -145,3 +145,26 @@
   outline: 2px solid #1B315A;
   outline-offset: 3px;
 }
+
+/* ===== Темна тема (самостійна робота) =====
+   Більшість кольорів задано класами Tailwind dark:..., тут — лише власні
+   класи слайдера відгуків, логотип і стан помилки полів форми. */
+.dark .review-card {
+  background: #0f172a;
+  border-color: #334155;
+  box-shadow: none;
+}
+.dark .review-text { color: #cbd5e1; }
+.dark .review-name { color: #f1f5f9; }
+.dark .review-role { color: #94a3b8; }
+.dark .review-author { border-top-color: #334155; }
+.dark .review-avatar { border-color: #64748b; }
+
+/* Темно-сині сходинки логотипу стають світлими */
+.dark svg rect[fill="#1B315A"] { fill: #e2e8f0; }
+
+/* Поле з помилкою лишається червоним і в темній темі */
+.dark [aria-invalid="true"] {
+  border-color: #f87171 !important;
+  background-color: rgb(127 29 29 / 0.3) !important;
+}

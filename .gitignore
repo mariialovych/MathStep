@@ -1,0 +1,8 @@
+# Службові файли macOS
+.DS_Store
+
+# Оригінали AI-зображень (на сайті використовуються оптимізовані WebP з assets/images/ai/)
+assets/images/фото/
+
+# Локальні налаштування Vercel CLI
+.vercel/

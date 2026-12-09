@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Іконки Font Awesome: неблокуюче завантаження (ЛР №12) -->
+  <!-- Тема (світла/темна) застосовується ще до показу сторінки, щоб не було «спалаху» -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mathstep-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) { /* сховище недоступне — залишаємо світлу тему */ }
+    })();
+  </script>
+  <!-- Іконки Font Awesome: неблокуюче завантаження -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
-
-  <!-- CSS плагінів через CDN (ЛР №10) -->
-  <!-- CSS слайдера й галереї (блоки нижче першого екрана): неблокуюче завантаження -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.15/swiper-bundle.min.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.15/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.15/swiper-bundle.min.css">
   </noscript>
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <!-- Tailwind CSS: готовий зібраний файл замість CDN-скрипта (ЛР №12).
-       Кольори бренду (brand-navy, brand-orange, brand-orangeText...) уже всередині. -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Tailwind CSS: зібраний файл (кольори бренду вже всередині) -->
   <link rel="stylesheet" href="assets/css/tailwind.css">
 
   <title>MathStep — онлайн-школа математики для 5–11 класів</title>
-  <!-- SEO (ЛР №12) -->
   <meta name="description" content="MathStep — онлайн-школа математики для учнів 5–11 класів. Індивідуальні та групові заняття, підготовка до контрольних і НМТ. Перше заняття — безкоштовно.">
   <link rel="canonical" href="https://mathstep-two.vercel.app/">
   <!-- Open Graph: картка посилання в соцмережах і месенджерах -->
@@ -32,25 +35,53 @@
   <meta property="og:description" content="MathStep — онлайн-школа математики для учнів 5–11 класів. Індивідуальні та групові заняття, підготовка до контрольних і НМТ. Перше заняття — безкоштовно.">
   <meta property="og:url" content="https://mathstep-two.vercel.app/">
   <meta property="og:image" content="https://mathstep-two.vercel.app/assets/images/hero-illustration.png">
+  <meta property="og:image:width" content="560">
+  <meta property="og:image:height" content="448">
   <meta property="og:image:alt" content="Учениця займається математикою онлайн з викладачем">
-  <!-- Іконка сайту: маленькі файли замість logo.png (415 КБ) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1B315A">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <!-- Попереднє завантаження LCP-зображення першого екрана -->
   <link rel="preload" as="image" href="assets/images/hero-illustration.webp" fetchpriority="high">
+  <!-- Vercel Web Analytics: анонімна статистика відвідувань без cookie.
+       Вмикається лише на опублікованому сайті (*.vercel.app), щоб локально не було помилок 404. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    if (location.hostname.endsWith('.vercel.app')) {
+      var vaScript = document.createElement('script');
+      vaScript.defer = true;
+      vaScript.src = '/_vercel/insights/script.js';
+      document.head.appendChild(vaScript);
+    }
+  </script>
+  <!-- Структуровані дані для пошукових систем (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "MathStep",
+    "description": "Онлайн-школа математики для учнів 5–11 класів: індивідуальні та групові заняття, підготовка до контрольних і НМТ.",
+    "url": "https://mathstep-two.vercel.app/",
+    "logo": "https://mathstep-two.vercel.app/assets/images/apple-touch-icon.png",
+    "email": "hello@mathstep.ua",
+    "telephone": "+380671234567",
+    "areaServed": "UA"
+  }
+  </script>
 </head>
-<body class="min-h-screen bg-white font-sans text-slate-800 antialiased selection:bg-brand-orange selection:text-white">
+<body class="min-h-screen bg-white font-sans text-slate-800 antialiased selection:bg-brand-orange selection:text-white dark:bg-slate-950 dark:text-slate-200">
 
   <!-- ======================================================== -->
-  <!-- 1. ХЕДЕР З НАВІГАЦІЄЮ ТА ЯКОРЯМИ                          -->
+  <!-- ХЕДЕР: спільна навігація для всіх сторінок                -->
   <!-- ======================================================== -->
-  <header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm transition-all duration-200">
+  <header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm transition-all duration-200 dark:border-slate-700 dark:bg-slate-950/95">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
 
       <!-- Логотип та ШІ-кнопка -->
       <div class="flex items-center gap-3">
-        <a href="#hero" class="group flex flex-col items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="MathStep, на головну">
+        <a href="index.html" class="group flex flex-col items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="MathStep, на головну">
           <svg class="h-9 w-auto" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="6" y="24" width="7" height="7" fill="#1B315A" />
             <rect x="13" y="18" width="7" height="7" fill="#1B315A" />
@@ -60,12 +91,12 @@
             <path d="M23 27H29M26 24V30" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round" />
           </svg>
           <span class="-mt-1 text-base font-bold tracking-tight">
-            <span class="text-brand-navy">Math</span><span class="text-brand-orangeText">Step</span>
+            <span class="text-brand-navy dark:text-slate-100">Math</span><span class="text-brand-orangeText dark:text-orange-400">Step</span>
           </span>
         </a>
 
         <!-- Кнопка ШІ -->
-        <button id="open-ai-chat" type="button" aria-haspopup="dialog" aria-expanded="false" class="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-brand-orangeText transition-all duration-200 hover:bg-orange-100 hover:shadow-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+        <button id="open-ai-chat" type="button" aria-haspopup="dialog" aria-expanded="false" class="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-brand-orangeText transition-all duration-200 hover:bg-orange-100 hover:shadow-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-orange-500/40 dark:bg-orange-500/10 dark:text-orange-400 dark:hover:bg-orange-500/20">
           <span class="relative flex h-2 w-2">
             <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-orange opacity-75"></span>
             <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-orange"></span>
@@ -77,53 +108,67 @@
 
       <!-- Меню навігації (десктоп) -->
       <nav class="hidden items-center md:flex" aria-label="Головне меню">
-        <ul class="flex items-center gap-8">
+        <ul class="flex items-center gap-4 lg:gap-8">
           <li>
-            <a href="#hero" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <a href="index.html" aria-current="page" class="rounded px-1 py-1 text-base font-semibold text-brand-orangeText transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-orange-400 dark:hover:text-orange-400">
               Головна
             </a>
           </li>
           <li>
-            <a href="#courses" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <a href="courses.html" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:text-orange-400">
               Курси
             </a>
           </li>
           <li>
-            <a href="#about" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <a href="about.html" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:text-orange-400">
               Про нас
             </a>
           </li>
           <li>
-            <a href="#contacts" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <a href="contacts.html" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:text-orange-400">
               Контакти
+            </a>
+          </li>
+          <li>
+            <a href="cabinet.html" data-nav-cabinet class="inline-flex items-center gap-1.5 rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:text-orange-400">
+              <i class="fa-solid fa-user" aria-hidden="true"></i> Кабінет
             </a>
           </li>
         </ul>
       </nav>
 
+      <div class="flex items-center gap-2">
+        <!-- Перемикач теми: вибір зберігається в localStorage (ui.js) -->
+        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Темна тема" title="Темна / світла тема" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-200 dark:hover:bg-slate-800">
+          <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun hidden text-amber-300 dark:inline" aria-hidden="true"></i>
+        </button>
+
       <!-- CTA-кнопка -->
-      <a href="#enroll" class="hidden min-h-[44px] items-center justify-center gap-2 rounded-lg bg-brand-navy px-6 py-2.5 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-navyHover hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 md:inline-flex">
+      <a href="contacts.html#enroll" class="hidden min-h-[44px] items-center justify-center gap-2 rounded-lg bg-brand-navy px-6 py-2.5 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-navyHover hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 lg:inline-flex dark:focus-visible:ring-orange-400 dark:focus-visible:ring-offset-slate-950">
         <span aria-hidden="true">&rarr;</span>
         <span>Записатися на заняття</span>
       </a>
 
       <!-- Гамбургер для мобільних пристроїв -->
-      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню" class="block rounded-lg p-2 text-slate-800 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange md:hidden">
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню" class="block rounded-lg p-2 text-slate-800 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange md:hidden dark:text-slate-200 dark:hover:bg-slate-800">
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
+      </div>
 
     </div>
 
     <!-- Мобільне меню -->
-    <div id="mobile-menu" class="hidden border-t border-slate-100 px-4 py-4 md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-slate-100 px-4 py-4 md:hidden dark:border-slate-800">
       <nav aria-label="Мобільне меню" class="flex flex-col gap-3">
-        <a href="#hero" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Головна</a>
-        <a href="#courses" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Курси</a>
-        <a href="#about" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Про нас</a>
-        <a href="#contacts" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Контакти</a>
-        <a href="#enroll" class="mobile-nav-link mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-brand-navy px-5 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
+        <a href="index.html" aria-current="page" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-orangeText transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-orange-400 dark:hover:bg-slate-800 dark:hover:text-orange-400">Головна</a>
+        <a href="courses.html" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-400">Курси</a>
+        <a href="about.html" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-400">Про нас</a>
+        <a href="contacts.html" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-400">Контакти</a>
+        <a href="cabinet.html" data-nav-cabinet class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-400"><i class="fa-solid fa-user" aria-hidden="true"></i> Кабінет</a>
+        <a href="contacts.html#enroll" class="mobile-nav-link mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-brand-navy px-5 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy dark:focus-visible:ring-orange-400">
           Записатися на заняття
         </a>
       </nav>
@@ -132,7 +177,7 @@
 
   <!-- Модальне вікно AI Помічника -->
   <div id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-    <div class="flex h-[520px] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div class="flex h-[520px] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
       <!-- Шапка чату -->
       <div class="flex items-center justify-between bg-brand-navy px-6 py-4 text-white">
         <div class="flex items-center gap-3">
@@ -152,32 +197,32 @@
       <!-- Повідомлення -->
       <div id="ai-messages" class="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
         <div class="flex items-start gap-2.5">
-          <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-navy">
+          <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-navy dark:bg-slate-800 dark:text-slate-100">
             <i class="fa-solid fa-robot text-xs" aria-hidden="true"></i>
           </div>
-          <div class="rounded-2xl rounded-tl-none bg-slate-100 p-3 text-slate-700">
+          <div class="rounded-2xl rounded-tl-none bg-slate-100 p-3 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             Привіт! Я віртуальний помічник MathStep. Запитайте мене про формати занять, тривалість уроків або як обрати тариф!
           </div>
         </div>
       </div>
 
       <!-- Швидкі кнопки -->
-      <div class="flex gap-2 overflow-x-auto border-t border-slate-100 bg-slate-50 px-4 py-2 text-xs">
-        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+      <div class="flex gap-2 overflow-x-auto border-t border-slate-100 bg-slate-50 px-4 py-2 text-xs dark:border-slate-800 dark:bg-slate-900">
+        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-orange-400">
           Як проходить перший урок?
         </button>
-        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-orange-400">
           Скільки триває заняття?
         </button>
-        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-orange-400">
           Які є знижки?
         </button>
       </div>
 
       <!-- Поле вводу -->
-      <form id="ai-form" class="flex items-center gap-2 border-t border-slate-200 p-3">
-        <input id="ai-input" type="text" aria-label="Ваше запитання" placeholder="Напишіть своє запитання..." class="w-full rounded-xl placeholder:text-slate-500 border border-slate-200 px-4 py-2 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy">
-        <button type="submit" aria-label="Надіслати запитання" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-orange text-brand-navy hover:bg-orange-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
+      <form id="ai-form" class="flex items-center gap-2 border-t border-slate-200 p-3 dark:border-slate-700">
+        <input id="ai-input" type="text" aria-label="Ваше запитання" placeholder="Напишіть своє запитання..." class="w-full rounded-xl placeholder:text-slate-500 border border-slate-200 px-4 py-2 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy dark:placeholder:text-slate-400 dark:border-slate-700 dark:focus:border-orange-400 dark:focus:ring-orange-400">
+        <button type="submit" aria-label="Надіслати запитання" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-orange text-brand-navy hover:bg-orange-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy dark:focus-visible:ring-orange-400">
           <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
         </button>
       </form>
@@ -189,37 +234,37 @@
     <!-- ======================================================== -->
     <!-- 2. HERO-СЕКЦІЯ (#hero)                                   -->
     <!-- ======================================================== -->
-    <section id="hero" class="scroll-mt-16 bg-white py-12 lg:py-20" aria-labelledby="hero-title">
+    <section id="hero" class="scroll-mt-16 bg-white py-12 lg:py-20 dark:bg-slate-950" aria-labelledby="hero-title">
       <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         
         <div class="flex flex-col items-start">
-          <p class="text-sm font-bold tracking-wide text-brand-orangeText">
+          <p class="text-sm font-bold tracking-wide text-brand-orangeText dark:text-orange-400">
             — Онлайн-школа математики MathStep
           </p>
           
-          <h1 id="hero-title" class="mt-4 text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl lg:text-6xl">
+          <h1 id="hero-title" class="mt-4 text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl lg:text-6xl dark:text-slate-100">
             Математика, яку легко зрозуміти
           </h1>
 
           <!-- Typed.js: текст, що друкується -->
-          <p class="mt-4 min-h-[2.5rem] text-xl font-bold text-brand-orangeText sm:text-2xl">
+          <p class="mt-4 min-h-[2.5rem] text-xl font-bold text-brand-orangeText sm:text-2xl dark:text-orange-400">
             <span id="typed-text" aria-hidden="true"></span>
             <span class="sr-only">Індивідуальні заняття онлайн. Підготовка до контрольних і НМТ. Перше заняття — безкоштовно!</span>
           </p>
           
-          <p class="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p class="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             Навчаємо онлайн у темпі вашої дитини. Пояснюємо складне простими словами, разом розбираємо задачі й крок за кроком будуємо впевненість.
           </p>
           
           <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href="#enroll" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-brand-navy px-7 py-3 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-navyHover hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2">
+            <a href="contacts.html#enroll" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-brand-navy px-7 py-3 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-navyHover hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 dark:focus-visible:ring-orange-400 dark:focus-visible:ring-offset-slate-950">
               <span aria-hidden="true">&rarr;</span>
               <span>Спробувати перше заняття</span>
             </a>
           </div>
           
-          <div class="mt-8 flex items-center gap-2 text-sm text-slate-600">
-            <svg class="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <div class="mt-8 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+            <svg class="h-5 w-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
             <span>Без поспіху. Без страху помилитися.</span>
@@ -228,7 +273,7 @@
 
         <!-- Ілюстрація Hero (eager loading для LCP) -->
         <div class="relative flex flex-col items-center justify-center">
-          <div class="w-full max-w-lg overflow-hidden rounded-3xl bg-slate-100 p-2 shadow-sm transition-shadow duration-300 hover:shadow-md">
+          <div class="w-full max-w-lg overflow-hidden rounded-3xl bg-slate-100 p-2 shadow-sm transition-shadow duration-300 hover:shadow-md dark:bg-slate-800">
             <img 
               src="assets/images/hero-illustration.webp" 
               width="560" height="448"
@@ -239,7 +284,7 @@
               decoding="async"
             />
           </div>
-          <p class="mt-4 text-xs font-medium text-slate-500">
+          <p class="mt-4 text-xs font-medium text-slate-500 dark:text-slate-400">
             Маленькі кроки. Справжнє розуміння.
           </p>
         </div>
@@ -248,719 +293,67 @@
     </section>
 
     <!-- ======================================================== -->
-    <!-- 3. СЕКЦІЯ "ЧОМУ MATHSTEP" (#about)                        -->
+    <!-- 3. СЕКЦІЯ "ЧОМУ MATHSTEP" (#why)                         -->
     <!-- ======================================================== -->
-    <section id="about" class="scroll-mt-16 border-t border-slate-100 bg-slate-50/50 py-16" aria-labelledby="why-heading">
+    <section id="why" class="scroll-mt-16 border-t border-slate-100 bg-slate-50/50 py-16 dark:border-slate-800 dark:bg-slate-900/40" aria-labelledby="why-heading">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         <div class="mb-12 text-left">
-          <p class="text-sm font-bold text-brand-orangeText">— Чому MathStep</p>
-          <h2 id="why-heading" class="mt-1 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+          <p class="text-sm font-bold text-brand-orangeText dark:text-orange-400">— Чому MathStep</p>
+          <h2 id="why-heading" class="mt-1 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl dark:text-slate-100">
             Коли зрозуміло — тоді цікаво
           </h2>
-          <p class="mt-2 text-base text-slate-600">
+          <p class="mt-2 text-base text-slate-600 dark:text-slate-300">
             Створюємо простір, де можна запитувати, помилятися й пробувати знову.
           </p>
         </div>
 
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="flex flex-col justify-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-            <h3 class="text-lg font-bold text-brand-navy">Індивідуальний підхід</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">Враховуємо знання, цілі та темп дитини, щоб кожен крок був посильним.</p>
+          <article class="flex flex-col justify-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
+            <h3 class="text-lg font-bold text-brand-navy dark:text-slate-100">Індивідуальний підхід</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Враховуємо знання, цілі та темп дитини, щоб кожен крок був посильним.</p>
           </article>
 
-          <article class="flex flex-col justify-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-            <h3 class="text-lg font-bold text-brand-navy">Досвідчені викладачі</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">Уважно слухаємо, підтримуємо й допомагаємо знайти власний шлях до розв’язання.</p>
+          <article class="flex flex-col justify-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
+            <h3 class="text-lg font-bold text-brand-navy dark:text-slate-100">Досвідчені викладачі</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Уважно слухаємо, підтримуємо й допомагаємо знайти власний шлях до розв’язання.</p>
           </article>
 
-          <article class="flex flex-col justify-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-            <h3 class="text-lg font-bold text-brand-navy">Зручне онлайн-навчання</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">Займайтеся з дому: потрібні лише інтернет, ноутбук і бажання розібратися.</p>
+          <article class="flex flex-col justify-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
+            <h3 class="text-lg font-bold text-brand-navy dark:text-slate-100">Зручне онлайн-навчання</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Займайтеся з дому: потрібні лише інтернет, ноутбук і бажання розібратися.</p>
           </article>
 
-          <article class="flex flex-col justify-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-            <h3 class="text-lg font-bold text-brand-navy">Зрозуміле пояснення складних тем</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">Від простого прикладу до складної задачі — без зайвих слів і зубріння.</p>
+          <article class="flex flex-col justify-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
+            <h3 class="text-lg font-bold text-brand-navy dark:text-slate-100">Зрозуміле пояснення складних тем</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Від простого прикладу до складної задачі — без зайвих слів і зубріння.</p>
           </article>
         </div>
 
-      </div>
-    </section>
-
-    <!-- ======================================================== -->
-    <!-- 4. СЕКЦІЯ ЗАЙНЯТЬ (#courses)                             -->
-    <!-- ======================================================== -->
-    <section id="courses" class="scroll-mt-16 py-16" aria-labelledby="courses-title">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        <div class="mb-10 text-left">
-          <p class="text-sm font-bold text-brand-orangeText">— Наші заняття</p>
-          <h2 id="courses-title" class="mt-1 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-            Знайдімо ваш наступний крок
-          </h2>
-          <p class="mt-2 text-base text-slate-600">
-            Оберіть формат під навчальні потреби дитини. Ми допоможемо визначити, з чого почати.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          
-          <!-- Картка 1 -->
-          <article class="flex w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-brand-navy" aria-hidden="true">
-                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                </span>
-                <p class="text-sm font-bold text-brand-orangeText">— У власному темпі</p>
-              </div>
-              <h3 class="text-xl font-bold text-brand-navy">Індивідуальні заняття</h3>
-              <p class="leading-relaxed text-slate-600">Працюємо над темами, які потребують уваги. Викладач підбирає пояснення й задачі саме для вашої дитини.</p>
-            </div>
-            <div class="mt-8">
-              <a href="#enroll" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-brand-navy px-6 py-3 text-base font-semibold text-white transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <span aria-hidden="true">&rarr;</span>
-                <span>Обрати заняття</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Картка 2 -->
-          <article class="flex w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-brand-navy" aria-hidden="true">
-                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                </span>
-                <p class="text-sm font-bold text-brand-orangeText">— Спокійна підготовка</p>
-              </div>
-              <h3 class="text-xl font-bold text-brand-navy">Підготовка до контрольних</h3>
-              <p class="leading-relaxed text-slate-600">Повторюємо потрібні теми, розбираємо типові завдання та вчимося перевіряти власні розв’язання.</p>
-            </div>
-            <div class="mt-8">
-              <a href="#enroll" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-brand-navy px-6 py-3 text-base font-semibold text-white transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <span aria-hidden="true">&rarr;</span>
-                <span>Обрати підготовку</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Картка 3 -->
-          <article class="flex w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:col-span-2 lg:col-span-1">
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-brand-navy" aria-hidden="true">
-                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                </span>
-                <p class="text-sm font-bold text-brand-orangeText">— Крок за кроком</p>
-              </div>
-              <h3 class="text-xl font-bold text-brand-navy">Допомога зі шкільною програмою</h3>
-              <p class="leading-relaxed text-slate-600">Пояснюємо незрозуміле на уроках, заповнюємо прогалини та закріплюємо матеріал зрозумілою практикою.</p>
-            </div>
-            <div class="mt-8">
-              <a href="#enroll" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-brand-navy px-6 py-3 text-base font-semibold text-white transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <span aria-hidden="true">&rarr;</span>
-                <span>Обрати підтримку</span>
-              </a>
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ======================================================== -->
-    <!-- 5. СЕКЦІЯ ТАРИФІВ (#tariffs)                             -->
-    <!-- ======================================================== -->
-    <section id="tariffs" class="scroll-mt-16 border-t border-slate-100 bg-slate-50/50 py-16" aria-labelledby="tariffs-heading">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <div class="mb-10 text-left">
-          <p class="text-sm font-bold text-brand-orangeText">— Тарифи та формати навчання</p>
-          <h2 id="tariffs-heading" class="mt-1 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-            Тарифи та формати навчання
-          </h2>
-          <p class="mt-2 text-base text-slate-600">
-            Обирайте зручний формат навчання — індивідуально з викладачем або в невеликій групі
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
-          <!-- Тариф 1 -->
-          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-7 w-7 items-center justify-center rounded bg-blue-50 text-xs text-brand-navy" aria-hidden="true">👤</span>
-                <span class="text-xs font-semibold text-brand-orangeText">Індивідуальний</span>
-              </div>
-              <h3 class="mt-3 text-lg font-bold text-brand-navy">Індивідуальний «Старт»</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-600">Навчання один на один із викладачем. Пояснення складних тем і допомога зі шкільною програмою.</p>
-              <div class="mt-6 flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <span aria-hidden="true">📅</span>
-                <span>4 заняття на місяць / 60 хвилин кожне</span>
-              </div>
-            </div>
-            <div class="mt-8">
-              <a href="#enroll" class="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <span aria-hidden="true">&rarr;</span>
-                <span>Обрати тариф</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Тариф 2 (Популярний) -->
-          <article class="relative flex flex-col justify-between rounded-2xl border-2 border-brand-orange bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-orange px-3 py-0.5 text-xs font-bold text-brand-navy shadow-sm">
-              Популярний
-            </span>
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-7 w-7 items-center justify-center rounded bg-blue-50 text-xs text-brand-navy" aria-hidden="true">👤</span>
-                <span class="text-xs font-semibold text-brand-orangeText">Індивідуальний</span>
-              </div>
-              <h3 class="mt-3 text-lg font-bold text-brand-navy">Індивідуальний «Комфорт»</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-600">Індивідуальна програма навчання. Домашні завдання та регулярне відстеження прогресу.</p>
-              <div class="mt-6 flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <span aria-hidden="true">📅</span>
-                <span>8 занять на місяць / 60 хвилин кожне</span>
-              </div>
-            </div>
-            <div class="mt-8">
-              <a href="#enroll" class="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <span aria-hidden="true">&rarr;</span>
-                <span>Обрати тариф</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Тариф 3 -->
-          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-7 w-7 items-center justify-center rounded bg-blue-50 text-xs text-brand-navy" aria-hidden="true">👤</span>
-                <span class="text-xs font-semibold text-brand-orangeText">Індивідуальний</span>
-              </div>
-              <h3 class="mt-3 text-lg font-bold text-brand-navy">Індивідуальний «Інтенсив»</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-600">Поглиблене вивчення математики. Підготовка до контрольних і важливих іспитів.</p>
-              <div class="mt-6 flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <span aria-hidden="true">📅</span>
-                <span>12 занять на місяць / 60 хвилин кожне</span>
-              </div>
-            </div>
-            <div class="mt-8">
-              <a href="#enroll" class="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <span aria-hidden="true">&rarr;</span>
-                <span>Обрати тариф</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Тариф 4 -->
-          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-7 w-7 items-center justify-center rounded bg-blue-50 text-xs text-brand-navy" aria-hidden="true">👥</span>
-                <span class="text-xs font-semibold text-brand-orangeText">Груповий</span>
-              </div>
-              <h3 class="mt-3 text-lg font-bold text-brand-navy">Груповий «Разом до успіху»</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-600">Навчання в невеликій групі. Спільне розв’язування задач, обговорення та підтримка викладача.</p>
-              <div class="mt-6 flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <span aria-hidden="true">📅</span>
-                <span>8 занять на місяць / 60 хвилин кожне</span>
-              </div>
-            </div>
-            <div class="mt-8">
-              <a href="#enroll" class="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <span aria-hidden="true">&rarr;</span>
-                <span>Обрати тариф</span>
-              </a>
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-    
-
-    <!-- ======================================================== -->
-    <!-- КАЛЬКУЛЯТОР ВАРТОСТІ НАВЧАННЯ (#calculator) — ЛР №11      -->
-    <!-- ======================================================== -->
-    <section id="calculator" class="scroll-mt-16 bg-white py-16" aria-labelledby="calc-heading">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-        <!-- Заголовок -->
-        <div class="mb-10 text-left">
-          <p class="text-sm font-bold text-brand-orangeText">— Інтерактивний розрахунок</p>
-          <h2 id="calc-heading" class="mt-1 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-            Калькулятор вартості навчання
-          </h2>
-          <p id="calc-description" class="mt-2 text-base text-slate-600">
-            Оберіть тариф, період і додаткові послуги — вартість перерахується одразу.
-          </p>
-        </div>
-
-        <form id="calc-form" data-calc-widget class="grid grid-cols-1 gap-8 rounded-3xl border border-slate-200 bg-slate-50/70 p-4 shadow-sm sm:p-8 lg:grid-cols-12 lg:p-10"
-              aria-describedby="calc-description" novalidate>
-
-          <!-- ===== Параметри ===== -->
-          <fieldset class="min-w-0 space-y-6 lg:col-span-7">
-            <legend class="sr-only">Параметри навчання</legend>
-
-            <!-- 1. Тариф -->
-            <div>
-              <label for="calc-tariff" class="block text-sm font-bold text-brand-navy">1. Тариф</label>
-              <select id="calc-tariff" data-calc="tariff" name="tariff" aria-describedby="calc-tariff-error"
-                      class="mt-2 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-800 shadow-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy">
-                <option value="1800">«Старт» — 1 800 грн/міс</option>
-                <option value="3400" selected>«Комфорт» — 3 400 грн/міс</option>
-                <option value="4800">«Інтенсив» — 4 800 грн/міс</option>
-                <option value="2000">Груповий — 2 000 грн/міс</option>
-              </select>
-              <p id="calc-tariff-error" data-calc="tariff-error" class="mt-1.5 hidden items-start gap-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-sm font-medium text-red-700" role="alert"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 10-2 0v4a1 1 0 102 0V6zm-1 9a1.25 1.25 0 100-2.5A1.25 1.25 0 0010 15z" clip-rule="evenodd"/></svg><span data-error-text></span></p>
-            </div>
-
-            <!-- 2. Кількість місяців -->
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <label for="calc-months" class="block text-sm font-bold text-brand-navy">2. Кількість місяців</label>
-                <span id="calc-discount-badge" data-calc="badge" class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-                  Знижка 5%
-                </span>
-              </div>
-              <input id="calc-months" data-calc="months" name="months" type="number" inputmode="numeric"
-                     min="1" max="12" step="1" value="3" required
-                     aria-describedby="calc-months-hint calc-months-error"
-                     class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-800 shadow-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy">
-              <p id="calc-months-hint" class="mt-1.5 text-xs text-slate-500">Від 1 до 12. З 3 місяців — знижка 5%, з 6 — 10%.</p>
-              <p id="calc-months-error" data-calc="months-error" class="mt-1.5 hidden items-start gap-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-sm font-medium text-red-700" role="alert"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 10-2 0v4a1 1 0 102 0V6zm-1 9a1.25 1.25 0 100-2.5A1.25 1.25 0 0010 15z" clip-rule="evenodd"/></svg><span data-error-text></span></p>
-            </div>
-
-            <!-- 3. Кількість учнів -->
-            <div>
-              <label for="calc-students" class="block text-sm font-bold text-brand-navy">3. Кількість учнів</label>
-              <input id="calc-students" data-calc="students" name="students" type="number" inputmode="numeric"
-                     min="1" max="5" step="1" value="1" required
-                     aria-describedby="calc-students-hint calc-students-error"
-                     class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-800 shadow-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy">
-              <p id="calc-students-hint" class="mt-1.5 text-xs text-slate-500">Від 1 до 5 учнів.</p>
-              <p id="calc-students-error" data-calc="students-error" class="mt-1.5 hidden items-start gap-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-sm font-medium text-red-700" role="alert"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 10-2 0v4a1 1 0 102 0V6zm-1 9a1.25 1.25 0 100-2.5A1.25 1.25 0 0010 15z" clip-rule="evenodd"/></svg><span data-error-text></span></p>
-            </div>
-
-            <!-- 4–5. Додаткові послуги -->
-            <fieldset class="min-w-0">
-              <legend class="text-sm font-bold text-brand-navy">4. Додаткові послуги</legend>
-              <div class="mt-3 flex flex-col gap-3">
-                <label for="calc-nmt" class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-brand-navy">
-                  <input id="calc-nmt" data-calc="nmt" name="nmt" type="checkbox" value="500"
-                         class="mt-0.5 h-5 w-5 shrink-0 rounded accent-brand-orange">
-                  <span class="text-sm text-slate-700">
-                    <span class="font-semibold text-brand-navy">Підготовка до НМТ</span>
-                    <span class="block text-xs text-slate-500">+500 грн/міс</span>
-                  </span>
-                </label>
-                <label for="calc-homework" class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-brand-navy">
-                  <input id="calc-homework" data-calc="homework" name="homework" type="checkbox" value="300"
-                         class="mt-0.5 h-5 w-5 shrink-0 rounded accent-brand-orange">
-                  <span class="text-sm text-slate-700">
-                    <span class="font-semibold text-brand-navy">Перевірка домашніх завдань</span>
-                    <span class="block text-xs text-slate-500">+300 грн/міс</span>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
-          </fieldset>
-
-          <!-- ===== Результат ===== -->
-          <aside class="flex min-w-0 flex-col justify-between rounded-2xl bg-brand-navy p-6 text-white lg:col-span-5" aria-labelledby="calc-result-title">
-            <div>
-              <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                <h3 id="calc-result-title" class="text-xs uppercase tracking-wider text-slate-300">Ваш розрахунок</h3>
-              </div>
-
-              <dl id="calc-result" class="mt-6 space-y-3 text-sm text-slate-300" aria-live="polite">
-                <div class="flex justify-between gap-4">
-                  <dt>Вартість за місяць:</dt>
-                  <dd id="calc-monthly" data-calc="monthly" class="font-bold text-white">—</dd>
-                </div>
-                <div class="flex justify-between gap-4">
-                  <dt>Період × учні:</dt>
-                  <dd id="calc-period" data-calc="period" class="font-bold text-white">—</dd>
-                </div>
-                <div class="flex justify-between gap-4">
-                  <dt>Сума без знижки:</dt>
-                  <dd id="calc-subtotal" data-calc="subtotal" class="font-bold text-white">—</dd>
-                </div>
-                <div class="flex justify-between gap-4 text-emerald-400">
-                  <dt>Знижка:</dt>
-                  <dd id="calc-discount" data-calc="discount" class="font-bold">—</dd>
-                </div>
-              </dl>
-
-              <div class="mt-8 border-t border-white/10 pt-4">
-                <p class="text-xs text-slate-300">Підсумкова вартість курсу:</p>
-                <p id="calc-total" data-calc="total" class="mt-1 break-words text-3xl font-extrabold text-brand-orange">—</p>
-                <p id="calc-status" data-calc="status" class="mt-2 hidden text-sm font-medium text-orange-200"></p>
-              </div>
-            </div>
-
-            <a id="calc-cta" href="#enroll"
-               class="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-brand-orange px-6 py-3 text-sm font-bold text-brand-navy shadow-md transition hover:bg-orange-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-              Записатися за цим тарифом
-            </a>
-          </aside>
-
-        </form>
-      </div>
-    </section>
-
-    <!-- ======================================================== -->
-    <!-- 6. СЕКЦІЯ "ЯК МИ НАВЧАЄМО"                               -->
-    <!-- ======================================================== -->
-    <section class="border-t border-slate-100 bg-white py-16" aria-labelledby="method-heading">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        
-        <!-- Інтерактивна картка дробів -->
-        <div class="flex flex-col items-center justify-center rounded-3xl bg-blue-50/60 p-8 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Наприклад, як зрозуміти дроби?</p>
-          <div class="mt-6 flex items-center justify-center gap-6">
-            <div class="relative h-28 w-28 overflow-hidden rounded-full bg-white shadow-inner">
-              <div class="h-full w-1/2 bg-brand-orange"></div>
-            </div>
-            <span class="text-3xl font-bold text-slate-400" aria-hidden="true">=</span>
-            <div class="flex flex-col items-center text-3xl font-extrabold text-brand-navy">
-              <span>1</span>
-              <div class="h-1 w-8 rounded-full bg-brand-navy"></div>
-              <span>2</span>
-            </div>
-          </div>
-          <p class="mt-6 text-center text-sm font-bold text-brand-navy">
-            Одна з двох рівних частин — це половина.
-          </p>
-          <p class="mt-2 text-center text-xs text-slate-500">
-            Спочатку бачимо сенс. Потім записуємо правило. І лише тоді переходимо до задач.
-          </p>
-        </div>
-
-        <!-- 3 кроки навчання -->
-        <div class="flex flex-col items-start">
-          <p class="text-sm font-bold text-brand-orangeText">— Як ми навчаємо</p>
-          <h2 id="method-heading" class="mt-1 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-            Розуміти, а не заучувати
-          </h2>
-          <p class="mt-3 text-base leading-relaxed text-slate-600">
-            У MathStep навчання — це діалог. Підтримка викладача, наочні пояснення та практика допомагають дитині мислити самостійно.
-          </p>
-
-          <div class="mt-8 flex flex-col gap-6">
-            <div class="flex items-start gap-4">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100/60 text-sm font-bold text-brand-navy">
-                01
-              </span>
-              <div>
-                <h3 class="text-base font-bold text-brand-navy">Знайомимося й слухаємо</h3>
-                <p class="mt-1 text-sm text-slate-600">З’ясовуємо, що вже виходить, а що викликає труднощі. Разом визначаємо навчальні цілі.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100/60 text-sm font-bold text-brand-navy">
-                02
-              </span>
-              <div>
-                <h3 class="text-base font-bold text-brand-navy">Пояснюємо через приклади</h3>
-                <p class="mt-1 text-sm text-slate-600">Пов’язуємо нову тему зі знайомими ситуаціями. Дитина бачить не лише «як», а й «чому».</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100/60 text-sm font-bold text-brand-navy">
-                03
-              </span>
-              <div>
-                <h3 class="text-base font-bold text-brand-navy">Практикуємо й обговорюємо</h3>
-                <p class="mt-1 text-sm text-slate-600">Розв’язуємо разом, а потім самостійно. Аналізуємо помилки без тиску та закріплюємо розуміння.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Секція з відеодемонстрацією уроку -->
-    <section id="demo-video" class="py-12 bg-slate-50">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="text-sm font-semibold uppercase tracking-wider text-brand-orangeText mb-2">— Як проходять заняття</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy mb-6">
-          Подивіться, як проходить 30-хвилинне пробне заняття
-        </h2>
-        
-        <!-- Адаптивний контейнер для відео -->
-        <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-black/5">
-          <iframe 
-            class="w-full h-full border-0" 
-            src="https://www.youtube-nocookie.com/embed/JTg9qyVy4V4" 
-            title="Відеопрезентація онлайн-уроку в MathStep" 
-            loading="lazy" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-            allowfullscreen>
-          </iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================== -->
-    <!-- ГАЛЕРЕЯ ЗАНЯТЬ — FANCYBOX (#gallery)                     -->
-    <!-- ======================================================== -->
-    <section id="gallery" class="scroll-mt-16 border-t border-slate-100 bg-white px-4 py-16" aria-labelledby="gallery-heading">
-      <div class="max-w-6xl mx-auto">
-        <h2 id="gallery-heading" class="text-center text-3xl md:text-4xl font-extrabold text-[#1B315A]">
-          Як проходять наші заняття
-        </h2>
-        <p class="mt-3 text-center text-slate-600 max-w-2xl mx-auto">
-          Погляньте на процес навчання в MathStep — від онлайн-уроків до роботи з підручниками.
-        </p>
-
-        <div class="gallery-grid mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          <a href="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=1200&q=80&fm=webp"
-             data-fancybox="mathstep-gallery"
-             data-caption="Онлайн-урок математики на інтерактивній дошці"
-             class="gallery-item group relative block overflow-hidden rounded-xl border-2 border-[#1B315A]/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-[#FF6B35]">
-            <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&h=450&fit=crop&q=80&fm=webp"
-                 width="600" height="450"
-                 alt=""
-                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1B315A]/80 via-[#1B315A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <p class="text-white text-sm font-medium leading-snug">Онлайн-урок математики на інтерактивній дошці</p>
-            </div>
-          </a>
-
-          <a href="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&q=80&fm=webp"
-             data-fancybox="mathstep-gallery"
-             data-caption="Робота з зошитом: конспектуємо нову тему"
-             class="gallery-item group relative block overflow-hidden rounded-xl border-2 border-[#1B315A]/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-[#FF6B35]">
-            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=450&fit=crop&q=80&fm=webp"
-                 width="600" height="450"
-                 alt=""
-                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1B315A]/80 via-[#1B315A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <p class="text-white text-sm font-medium leading-snug">Робота з зошитом: конспектуємо нову тему</p>
-            </div>
-          </a>
-
-          <a href="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&q=80&fm=webp"
-             data-fancybox="mathstep-gallery"
-             data-caption="Розв'язування математичних задач разом із викладачем"
-             class="gallery-item group relative block overflow-hidden rounded-xl border-2 border-[#1B315A]/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-[#FF6B35]">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=450&fit=crop&q=80&fm=webp"
-                 width="600" height="450"
-                 alt=""
-                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1B315A]/80 via-[#1B315A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <p class="text-white text-sm font-medium leading-snug">Розв'язування математичних задач разом із викладачем</p>
-            </div>
-          </a>
-
-          <a href="https://images.unsplash.com/photo-1588072432836-e10032774350?w=1200&q=80&fm=webp"
-             data-fancybox="mathstep-gallery"
-             data-caption="Онлайн-заняття через відеозв'язок з викладачем"
-             class="gallery-item group relative block overflow-hidden rounded-xl border-2 border-[#1B315A]/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-[#FF6B35]">
-            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&h=450&fit=crop&q=80&fm=webp"
-                 width="600" height="450"
-                 alt=""
-                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1B315A]/80 via-[#1B315A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <p class="text-white text-sm font-medium leading-snug">Онлайн-заняття через відеозв'язок з викладачем</p>
-            </div>
-          </a>
-
-          <a href="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=80&fm=webp"
-             data-fancybox="mathstep-gallery"
-             data-caption="Навчальні матеріали та підручники MathStep"
-             class="gallery-item group relative block overflow-hidden rounded-xl border-2 border-[#1B315A]/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-[#FF6B35]">
-            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=450&fit=crop&q=80&fm=webp"
-                 width="600" height="450"
-                 alt=""
-                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1B315A]/80 via-[#1B315A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <p class="text-white text-sm font-medium leading-snug">Навчальні матеріали та підручники MathStep</p>
-            </div>
-          </a>
-
-          <a href="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=1200&q=80&fm=webp"
-             data-fancybox="mathstep-gallery"
-             data-caption="Підготовка до занять: вивчаємо навчальні матеріали"
-             class="gallery-item group relative block overflow-hidden rounded-xl border-2 border-[#1B315A]/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-[#FF6B35]">
-            <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=600&h=450&fit=crop&q=80&fm=webp"
-                 width="600" height="450"
-                 alt=""
-                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1B315A]/80 via-[#1B315A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <p class="text-white text-sm font-medium leading-snug">Підготовка до занять: вивчаємо навчальні матеріали</p>
-            </div>
-          </a>
-        </div>
       </div>
     </section>
 
     <!-- ======================================================== -->
     <!-- 7. ВІДГУКИ — СЛАЙДЕР SWIPER (#reviews)                   -->
     <!-- ======================================================== -->
-    <section id="reviews" class="scroll-mt-16 border-t border-slate-100 bg-slate-50/50 px-4 py-16" aria-labelledby="reviews-heading">
+    <section id="reviews" class="scroll-mt-16 border-t border-slate-100 bg-slate-50/50 px-4 py-16 dark:border-slate-800 dark:bg-slate-900/40" aria-labelledby="reviews-heading">
       <div class="max-w-6xl mx-auto">
-        <h2 id="reviews-heading" class="text-center text-3xl md:text-4xl font-extrabold text-[#1B315A]">
+        <h2 id="reviews-heading" class="text-center text-3xl md:text-4xl font-extrabold text-[#1B315A] dark:text-slate-100">
           Відгуки наших учнів та батьків
         </h2>
-        <p class="mt-3 text-center text-slate-600 max-w-2xl mx-auto">
+        <p class="mt-3 text-center text-slate-600 max-w-2xl mx-auto dark:text-slate-300">
           Що кажуть батьки та учні про навчання в MathStep.
         </p>
-        <p class="mt-2 text-center text-xs text-slate-500">Приклади відгуків для макета · не є перевіреними відгуками</p>
+        <p class="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">Приклади відгуків для макета · не є перевіреними відгуками · аватари створено ШІ</p>
+
+        <!-- Повідомлення, якщо відгуки не завантажились -->
+        <div data-reviews-error class="mt-8 grid"></div>
 
         <!-- Slider main container -->
         <div class="reviews-swiper swiper mt-12">
           <!-- Additional required wrapper -->
-          <div class="swiper-wrapper">
-            <!-- Slide 1 -->
-            <div class="swiper-slide">
-              <article class="review-card">
-                <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="review-text">
-                  «Моя донька за півроку підняла оцінку з 6 до 10. Викладачі пояснюють дуже доступно, а дитина сама просить займатися ще!»
-                </blockquote>
-                <div class="review-author">
-                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=112&h=112&fit=crop&crop=faces&fm=webp" width="56" height="56" alt="Аватар Олени Коваленко" class="review-avatar" loading="lazy" />
-                  <div>
-                    <p class="review-name">Олена Коваленко</p>
-                    <p class="review-role">Мама учениці 7 класу</p>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Slide 2 -->
-            <div class="swiper-slide">
-              <article class="review-card">
-                <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="review-text">
-                  «Готувався до ЗНО з математики. Міні-курси з тем, які важко давались, допомогли набрати 196 балів. Дуже вдячний!»
-                </blockquote>
-                <div class="review-author">
-                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=112&h=112&fit=crop&crop=faces&fm=webp" width="56" height="56" alt="Аватар Андрія Мельника" class="review-avatar" loading="lazy" />
-                  <div>
-                    <p class="review-name">Андрій Мельник</p>
-                    <p class="review-role">Випускник 2024</p>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Slide 3 -->
-            <div class="swiper-slide">
-              <article class="review-card">
-                <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="review-text">
-                  «Син нарешті перестав боятися контрольних. Індивідуальний підхід і зрозумілі пояснення зробили свою справу.»
-                </blockquote>
-                <div class="review-author">
-                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=112&h=112&fit=crop&fm=webp" width="56" height="56" alt="Аватар Дмитра Шевченка" class="review-avatar" loading="lazy" />
-                  <div>
-                    <p class="review-name">Дмитро Шевченко</p>
-                    <p class="review-role">Тато учня 9 класу</p>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Slide 4 -->
-            <div class="swiper-slide">
-              <article class="review-card">
-                <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="review-text">
-                  «Мене завжди лякала алгебра, але на уроках у MathStep усе стало на свої місця. Тепер я учасниця шкільної олімпіади!»
-                </blockquote>
-                <div class="review-author">
-                  <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=112&h=112&fit=crop&crop=faces&fm=webp" width="56" height="56" alt="Аватар Софії Бондаренко" class="review-avatar" loading="lazy" />
-                  <div>
-                    <p class="review-name">Софія Бондаренко</p>
-                    <p class="review-role">Учениця 8 класу</p>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Slide 5 -->
-            <div class="swiper-slide">
-              <article class="review-card">
-                <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="review-text">
-                  «Зручна платформа, інтерактивні домашні завдання і детальна статистика прогресу. Я бачу, як дитина рухається вперед кожного тижня.»
-                </blockquote>
-                <div class="review-author">
-                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=112&h=112&fit=crop&fm=webp" width="56" height="56" alt="Аватар Наталії Гриценко" class="review-avatar" loading="lazy" />
-                  <div>
-                    <p class="review-name">Наталія Гриценко</p>
-                    <p class="review-role">Мама учня 6 класу</p>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Slide 6 -->
-            <div class="swiper-slide">
-              <article class="review-card">
-                <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="review-text">
-                  «Навчаюсь у 11 класі і готуюся до вступу. Системний підхід до повторення всього матеріалу — те, чого мені не вистачало. Рекомендую всім!»
-                </blockquote>
-                <div class="review-author">
-                  <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=112&h=112&fit=crop&crop=faces&fm=webp" width="56" height="56" alt="Аватар Максима Ткаченко" class="review-avatar" loading="lazy" />
-                  <div>
-                    <p class="review-name">Максим Ткаченко</p>
-                    <p class="review-role">Учень 11 класу</p>
-                  </div>
-                </div>
-              </article>
-            </div>
+          <div class="swiper-wrapper" data-reviews>
+            <!-- Картки відгуків створює data.js з файлу assets/data/data.json -->
           </div>
 
           <!-- Navigation buttons -->
@@ -973,180 +366,46 @@
       </div>
     </section>
 
-  <!-- ======================================================== -->
-  <!-- 9. СЕМАНТИЧНИЙ ФУТЕР (#contacts-footer)                  -->
-  <!-- ======================================================== -->
-  <!-- Секція контактів із картою міста та месенджерами -->
-  <section id="contacts" class="py-12 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-8">
-        <p class="text-sm font-semibold uppercase tracking-wider text-brand-orangeText">— Ми завжди на зв'язку</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy">Зв'яжіться з нами</h2>
-        <p class="text-slate-600 mt-2">Навчаємо онлайн по всій Україні та світу. Оберіть зручний спосіб зв'язку:</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-        
-        <!-- Лівий блок: Месенджери та графік роботи -->
-        <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-          <div>
-            <h3 class="text-xl font-bold text-brand-navy mb-4">Швидкий зв'язок у месенджерах</h3>
-            <div class="flex flex-wrap gap-3">
-              <!-- Telegram -->
-              <a href="https://t.me" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F7AB8] text-white font-medium text-sm transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <i class="fa-brands font-bold fa-telegram text-base" aria-hidden="true"></i>
-                <span>Telegram</span>
-              </a>
-              <!-- Viber -->
-              <a href="viber://chat" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#5B45D9] text-white font-medium text-sm transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <i class="fa-brands font-bold fa-viber text-base" aria-hidden="true"></i>
-                <span>Viber</span>
-              </a>
-              <!-- Phone -->
-              <a href="tel:+380000000000" 
-                 class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy text-white font-medium text-sm transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
-                <i class="fa-solid font-bold fa-phone text-sm" aria-hidden="true"></i>
-                <span>Зателефонувати</span>
-              </a>
-            </div>
-          </div>
-
-          <hr class="border-slate-200">
-
-          <!-- Графік роботи та формат -->
-          <div class="space-y-3 text-sm text-slate-600">
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-clock text-brand-orange text-base w-5 text-center" aria-hidden="true"></i>
-              <span><strong>Графік підтримки:</strong> Пн–Сб з 09:00 до 20:00</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-laptop text-brand-orange text-base w-5 text-center" aria-hidden="true"></i>
-              <span><strong>Формат уроків:</strong> Інтерактивна платформа Zoom / Google Meet</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-envelope text-brand-orange text-base w-5 text-center" aria-hidden="true"></i>
-              <span><strong>E-mail:</strong> support@mathstep.ua</span>
-            </div>
-          </div>
+    <!-- ======================================================== -->
+    <!-- КУДИ ДАЛІ: швидкі переходи на інші сторінки               -->
+    <!-- ======================================================== -->
+    <section class="border-t border-slate-100 bg-white py-16 dark:border-slate-800 dark:bg-slate-950" aria-labelledby="next-heading">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="text-sm font-bold text-brand-orangeText dark:text-orange-400">— Наступний крок</p>
+        <h2 id="next-heading" class="mt-1 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl dark:text-slate-100">Оберіть, з чого почати</h2>
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <a href="courses.html" class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-navy hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-400">
+            <i class="fa-solid fa-calculator text-2xl text-brand-orangeText dark:text-orange-400" aria-hidden="true"></i>
+            <h3 class="mt-4 text-lg font-bold text-brand-navy dark:text-slate-100">Курси та тарифи</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Порівняйте формати навчання й розрахуйте вартість у калькуляторі.</p>
+            <span class="mt-4 text-sm font-semibold text-brand-navy group-hover:text-brand-orangeText dark:text-slate-100 dark:group-hover:text-orange-400">Перейти до курсів &rarr;</span>
+          </a>
+          <a href="about.html" class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-navy hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-400">
+            <i class="fa-solid fa-chalkboard-user text-2xl text-brand-orangeText dark:text-orange-400" aria-hidden="true"></i>
+            <h3 class="mt-4 text-lg font-bold text-brand-navy dark:text-slate-100">Як ми навчаємо</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Методика, відео пробного уроку та галерея наших занять.</p>
+            <span class="mt-4 text-sm font-semibold text-brand-navy group-hover:text-brand-orangeText dark:text-slate-100 dark:group-hover:text-orange-400">Дізнатися більше &rarr;</span>
+          </a>
+          <a href="contacts.html#enroll" class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-navy hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-400">
+            <i class="fa-solid fa-envelope-open-text text-2xl text-brand-orangeText dark:text-orange-400" aria-hidden="true"></i>
+            <h3 class="mt-4 text-lg font-bold text-brand-navy dark:text-slate-100">Записатися на урок</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Залиште заявку — перше заняття безкоштовне.</p>
+            <span class="mt-4 text-sm font-semibold text-brand-navy group-hover:text-brand-orangeText dark:text-slate-100 dark:group-hover:text-orange-400">До форми запису &rarr;</span>
+          </a>
         </div>
-
-        <!-- Правий блок: Загальна карта міста (без конкретної вулиці) -->
-        <div class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-          <iframe 
-            class="w-full h-full border-0" 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d164624.49883196307!2d23.908053748286906!3d49.83268864703816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add7172089a81%3A0x280e551e1837016!2z0JvRjNCy0ZbQssComC3QvtCx0Lsu!5e0!3m2!1suk!2sua!4v1700000000000!5m2!1suk!2sua" 
-            title="Регіон обслуговування онлайн-школи MathStep" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-          
-          <!-- Плаваючий бейдж поверх карты -->
-          <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-sm p-3 rounded-xl shadow-md border border-slate-200 text-xs text-center font-medium text-brand-navy">
-            📍 Головний хаб у м. Львів • Навчаємо учнів по всій Україні
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
-
-  <!-- Форма зворотного зв'язку (#enroll) — сюди ведуть усі кнопки «Записатися» -->
-  <section id="enroll" class="mx-auto w-full max-w-2xl scroll-mt-20 px-4 py-12" aria-labelledby="contact-title">
-  <form id="feedbackForm" action="#" method="post" novalidate
-      class="rounded-3xl border-t-4 border-[#FF6B35] bg-white p-6 shadow-lg md:p-8">
-
-    <h2 id="contact-title" class="text-2xl font-bold text-slate-900">Напишіть нам</h2>
-    <p class="mt-2 text-sm text-slate-600">Відповімо протягом робочого дня. Поля з * обов’язкові.</p>
-
-    <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-
-      <!-- Ім’я -->
-      <div>
-        <label for="contact-name" class="mb-1.5 block text-sm font-semibold text-slate-800">Ім’я *</label>
-        <input id="contact-name" name="name" type="text" autocomplete="name" autocapitalize="words"
-               required minlength="2" maxlength="50" aria-describedby="contact-name-error"
-               class="peer min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-all duration-200 hover:border-slate-400 focus-visible:border-[#0066FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/20 aria-invalid:border-red-600 aria-invalid:focus-visible:ring-red-600/20 data-[valid=true]:border-emerald-600 data-[valid=true]:focus-visible:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
-        <p id="contact-name-error" role="alert" class="mt-1.5 hidden text-sm text-red-700 peer-aria-invalid:block">Вкажіть ім’я (щонайменше 2 літери).</p>
-      </div>
-
-      <!-- Емейл -->
-      <div>
-        <label for="contact-email" class="mb-1.5 block text-sm font-semibold text-slate-800">Електронна пошта *</label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email"
-               autocapitalize="none" spellcheck="false" required aria-describedby="contact-email-error"
-               class="peer min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-all duration-200 hover:border-slate-400 focus-visible:border-[#0066FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/20 aria-invalid:border-red-600 aria-invalid:focus-visible:ring-red-600/20 data-[valid=true]:border-emerald-600 data-[valid=true]:focus-visible:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
-        <p id="contact-email-error" role="alert" class="mt-1.5 hidden text-sm text-red-700 peer-aria-invalid:block">Перевірте адресу, наприклад name@example.com.</p>
-      </div>
-
-      <!-- Телефон -->
-      <div>
-        <label for="contact-phone" class="mb-1.5 block text-sm font-semibold text-slate-800">Телефон *</label>
-        <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"
-               required pattern="\+380[0-9]{9}" maxlength="13"
-               aria-describedby="contact-phone-hint contact-phone-error"
-               class="peer min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-all duration-200 hover:border-slate-400 focus-visible:border-[#0066FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/20 aria-invalid:border-red-600 aria-invalid:focus-visible:ring-red-600/20 data-[valid=true]:border-emerald-600 data-[valid=true]:focus-visible:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
-        <p id="contact-phone-hint" class="mt-1.5 text-sm text-slate-600 peer-aria-invalid:hidden">Формат: +380XXXXXXXXX</p>
-        <p id="contact-phone-error" role="alert" class="mt-1.5 hidden text-sm text-red-700 peer-aria-invalid:block">Введіть номер у форматі +380XXXXXXXXX (9 цифр після +380).</p>
-      </div>
-
-      <!-- Тема -->
-      <div>
-        <label for="contact-topic" class="mb-1.5 block text-sm font-semibold text-slate-800">Тема *</label>
-        <select id="contact-topic" name="topic" required aria-describedby="contact-topic-error"
-                class="peer min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-all duration-200 hover:border-slate-400 focus-visible:border-[#0066FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/20 aria-invalid:border-red-600 aria-invalid:focus-visible:ring-red-600/20 data-[valid=true]:border-emerald-600 data-[valid=true]:focus-visible:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
-          <option value="" selected disabled>Оберіть тему</option>
-          <option value="enroll">Запис на заняття</option>
-          <option value="pricing">Тарифи та оплата</option>
-          <option value="other">Інше питання</option>
-        </select>
-        <p id="contact-topic-error" role="alert" class="mt-1.5 hidden text-sm text-red-700 peer-aria-invalid:block">Оберіть тему звернення.</p>
-      </div>
-
-      <!-- Повідомлення -->
-      <div class="md:col-span-2">
-        <label for="contact-message" class="mb-1.5 block text-sm font-semibold text-slate-800">Повідомлення *</label>
-        <textarea id="contact-message" name="message" rows="4" required minlength="10" maxlength="1000"
-                  aria-describedby="contact-message-error"
-                  class="peer w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-all duration-200 hover:border-slate-400 focus-visible:border-[#0066FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/20 aria-invalid:border-red-600 aria-invalid:focus-visible:ring-red-600/20 data-[valid=true]:border-emerald-600 data-[valid=true]:focus-visible:ring-emerald-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"></textarea>
-        <p id="contact-message-error" role="alert" class="mt-1.5 hidden text-sm text-red-700 peer-aria-invalid:block">Повідомлення має містити щонайменше 10 символів.</p>
-      </div>
-
-      <!-- Згода -->
-      <div class="md:col-span-2">
-        <label for="agreement" class="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-slate-800">
-          <input id="agreement" name="consent" type="checkbox" value="yes" required
-                 aria-describedby="contact-consent-error"
-                 class="peer mt-0.5 h-5 w-5 shrink-0 rounded accent-[#0066FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2 aria-invalid:outline aria-invalid:outline-2 aria-invalid:outline-red-600">
-          <span>Погоджуюсь з
-            <span class="font-semibold">політикою конфіденційності</span> *
-          </span>
-        </label>
-        <p id="contact-consent-error" role="alert" class="mt-1.5 hidden text-sm text-red-700">Підтвердіть згоду, щоб надіслати форму.</p>
-      </div>
-    </div>
-
-    <!-- Кнопка -->
-    <div class="mt-6 flex md:justify-end">
-      <button type="submit"
-      class="min-h-12 w-full rounded-xl bg-[#0066FF] px-8 py-3 text-base font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#0052CC] hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 md:w-auto">
-        Надіслати
-      </button>
-    </div>
-  </form>
-</section>
+    </section>
 
   </main>
 
-  <footer class="scroll-mt-16 border-t border-slate-200 bg-slate-50">
+    <footer class="scroll-mt-16 border-t border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
 
       <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
 
         <!-- Колонка 1: логотип і опис -->
         <div class="flex flex-col items-start gap-4">
-          <a href="#hero" class="group flex flex-col items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="MathStep, на головну">
+          <a href="index.html" class="group flex flex-col items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="MathStep, на головну">
             <svg class="h-9 w-auto" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="6" y="24" width="7" height="7" fill="#1B315A" />
               <rect x="13" y="18" width="7" height="7" fill="#1B315A" />
@@ -1156,37 +415,38 @@
               <path d="M23 27H29M26 24V30" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round" />
             </svg>
             <span class="-mt-1 text-base font-bold tracking-tight">
-              <span class="text-brand-navy">Math</span><span class="text-brand-orangeText">Step</span>
+              <span class="text-brand-navy dark:text-slate-100">Math</span><span class="text-brand-orangeText dark:text-orange-400">Step</span>
             </span>
           </a>
-          <p class="leading-relaxed text-slate-600">Онлайн-школа, де діти розуміють математику, а батьки бачать прогрес. Маленькими кроками до впевненості.</p>
+          <p class="leading-relaxed text-slate-600 dark:text-slate-300">Онлайн-школа, де діти розуміють математику, а батьки бачать прогрес. Маленькими кроками до впевненості.</p>
         </div>
 
         <!-- Колонка 2: навігація -->
         <nav aria-labelledby="footer-school">
-          <h3 id="footer-school" class="mb-4 text-base font-bold text-brand-navy">Школа</h3>
+          <h2 id="footer-school" class="mb-4 text-base font-bold text-brand-navy dark:text-slate-100">Школа</h2>
           <ul class="flex flex-col gap-3">
-            <li><a href="#hero" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Головна</a></li>
-            <li><a href="#courses" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Курси</a></li>
-            <li><a href="#about" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Про нас</a></li>
-            <li><a href="#tariffs" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Тарифи</a></li>
-            <li><a href="#contacts" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Контакти</a></li>
+            <li><a href="index.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Головна</a></li>
+            <li><a href="courses.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Курси</a></li>
+            <li><a href="about.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Про нас</a></li>
+            <li><a href="courses.html#tariffs" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Тарифи</a></li>
+            <li><a href="contacts.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Контакти</a></li>
+            <li><a href="cabinet.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Особистий кабінет</a></li>
           </ul>
         </nav>
 
         <!-- Колонка 3: контакти -->
         <div>
-          <h3 class="mb-4 text-base font-bold text-brand-navy">На зв'язку</h3>
+          <h3 class="mb-4 text-base font-bold text-brand-navy dark:text-slate-100">На зв'язку</h3>
           <address class="flex flex-col gap-3 not-italic">
-            <a href="tel:+380671234567" class="w-fit inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">+380 67 123 45 67</a>
-            <a href="mailto:hello@mathstep.ua" class="w-fit inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">hello@mathstep.ua</a>
-            <p class="text-slate-600">Пн-Пт: 09:00–18:00</p>
+            <a href="tel:+380671234567" class="w-fit inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">+380 67 123 45 67</a>
+            <a href="mailto:hello@mathstep.ua" class="w-fit inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">hello@mathstep.ua</a>
+            <p class="text-slate-600 dark:text-slate-300">Пн-Пт: 09:00–18:00</p>
           </address>
         </div>
 
         <!-- Колонка 4: соцмережі -->
         <nav aria-labelledby="footer-social">
-          <h3 id="footer-social" class="mb-4 text-base font-bold text-brand-navy">Слідкуйте за нами</h3>
+          <h2 id="footer-social" class="mb-4 text-base font-bold text-brand-navy dark:text-slate-100">Слідкуйте за нами</h2>
           <ul class="flex flex-col gap-3">
             <li><span class="inline-block py-1.5">Instagram</span></li>
             <li><span class="inline-block py-1.5">Facebook</span></li>
@@ -1197,7 +457,7 @@
       </div>
 
       <!-- Нижня смуга з копірайтом -->
-      <div class="mt-12 flex flex-col gap-4 border-t border-slate-200 pt-6 text-sm text-slate-600 md:flex-row md:items-center md:justify-between">
+      <div class="mt-12 flex flex-col gap-4 border-t border-slate-200 pt-6 text-sm text-slate-600 md:flex-row md:items-center md:justify-between dark:border-slate-700 dark:text-slate-300">
         <p>© 2026 MathStep. Усі права захищені.</p>
         <ul class="flex flex-col gap-2 sm:flex-row sm:gap-6">
           <li><span class="inline-block py-1.5">Політика конфіденційності</span></li>
@@ -1208,155 +468,13 @@
     </div>
   </footer>
 
-  <!-- Скрипт відкриття/закриття мобільного меню -->
-  <script>
-    // 1. Мобільне меню
-    const btn = document.getElementById('mobile-menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    const links = document.querySelectorAll('.mobile-nav-link');
-
-    btn?.addEventListener('click', () => {
-      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', !isExpanded);
-      menu.classList.toggle('hidden');
-    });
-
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        menu.classList.add('hidden');
-        btn?.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // 2. Робота AI Помічника
-    const openAiBtn = document.getElementById('open-ai-chat');
-    const closeAiBtn = document.getElementById('close-ai-chat');
-    const aiModal = document.getElementById('ai-modal');
-    const aiForm = document.getElementById('ai-form');
-    const aiInput = document.getElementById('ai-input');
-    const aiMessages = document.getElementById('ai-messages');
-    const quickBtns = document.querySelectorAll('.ai-quick-btn');
-
-    // Доступність: фокус у вікно при відкритті, Esc закриває, фокус повертається на кнопку
-    function onAiKeydown(e) {
-      if (e.key === 'Escape') toggleAiModal(false);
-    }
-
-    function toggleAiModal(show) {
-      if (show) {
-        aiModal.classList.remove('hidden');
-        aiModal.classList.add('flex');
-        openAiBtn?.setAttribute('aria-expanded', 'true');
-        document.addEventListener('keydown', onAiKeydown);
-        aiInput?.focus();
-      } else {
-        aiModal.classList.add('hidden');
-        aiModal.classList.remove('flex');
-        openAiBtn?.setAttribute('aria-expanded', 'false');
-        document.removeEventListener('keydown', onAiKeydown);
-        openAiBtn?.focus();
-      }
-    }
-
-    openAiBtn?.addEventListener('click', () => toggleAiModal(true));
-    closeAiBtn?.addEventListener('click', () => toggleAiModal(false));
-    aiModal?.addEventListener('click', (e) => {
-      if (e.target === aiModal) toggleAiModal(false);
-    });
-
-    // Безпечний вивід: текст повідомлення вставляється через textContent,
-    // тому HTML-теги з чату показуються як звичайний текст (захист від XSS)
-    function addMessage(sender, text) {
-      const msgDiv = document.createElement('div');
-      const bubble = document.createElement('div');
-      bubble.textContent = text;
-
-      if (sender === 'user') {
-        msgDiv.className = 'flex items-start justify-end gap-2.5';
-        bubble.className = 'rounded-2xl rounded-tr-none bg-brand-orange p-3 text-brand-navy break-words';
-      } else {
-        msgDiv.className = 'flex items-start gap-2.5';
-        const avatar = document.createElement('div');
-        avatar.className = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-navy';
-        avatar.innerHTML = '<i class="fa-solid fa-robot text-xs" aria-hidden="true"></i>'; // статична іконка, без даних користувача
-        msgDiv.appendChild(avatar);
-        bubble.className = 'rounded-2xl rounded-tl-none bg-slate-100 p-3 text-slate-700 break-words';
-      }
-
-      msgDiv.appendChild(bubble);
-      aiMessages.appendChild(msgDiv);
-      aiMessages.scrollTop = aiMessages.scrollHeight;
-    }
-
-    function processAiAnswer(query) {
-      addMessage('user', query);
-      const lower = query.toLowerCase();
-      setTimeout(() => {
-        if (lower.includes('перш') || lower.includes('проход')) {
-          addMessage('ai', 'Перше заняття в MathStep триває 30 хвилин і є безкоштовним! Викладач знайомиться з дитиною та визначає поточний рівень знань.');
-        } else if (lower.includes('трива') || lower.includes('хвилин') || lower.includes('час')) {
-          addMessage('ai', 'Стандартний урок триває 60 хвилин: цього вистачає для розбору теми та практики без перевтоми.');
-        } else if (lower.includes('знижк') || lower.includes('вартіст') || lower.includes('цін')) {
-          addMessage('ai', 'У нас діють знижки: -5% при оплаті за 3 місяці та -10% за 6 місяців. Розрахуйте точну суму в калькуляторі на сторінці!');
-        } else {
-          addMessage('ai', 'Дякую за запитання! Ви можете записатися на безкоштовне пробне заняття через форму нижче, щоб обговорити всі деталі особисто.');
-        }
-      }, 500);
-    }
-
-    aiForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = aiInput.value.trim();
-      if (!val) return;
-      aiInput.value = '';
-      processAiAnswer(val);
-    });
-
-    quickBtns.forEach(b => {
-      b.addEventListener('click', () => processAiAnswer(b.innerText.trim()));
-    });
-
-    // 3. Калькулятор вартості навчання — логіка винесена в assets/js/widget.js (ЛР №11)
-  </script>
-
-  <!-- Модальне вікно успішного надсилання -->
-  <div id="successModal" hidden
-       class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 [&[hidden]]:hidden">
-    <div role="dialog" aria-modal="true"
-         aria-labelledby="successModalTitle" aria-describedby="successModalDesc"
-         class="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-lg">
-
-      <!-- Іконка успіху (декоративна, тому aria-hidden) -->
-      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-        <svg class="h-8 w-8 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-
-      <h2 id="successModalTitle" class="mt-5 text-2xl font-bold text-slate-900">Дякуємо!</h2>
-      <p id="successModalDesc" class="mt-2 text-slate-600">
-        Ваше повідомлення успішно надіслано. Ми відповімо вам найближчим часом.
-      </p>
-
-      <button type="button" id="successModalClose"
-              class="mt-6 min-h-12 w-full rounded-xl bg-[#0066FF] px-8 py-3 text-base font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#0052CC] hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2">
-        Закрити
-      </button>
-    </div>
-  </div>
-
-  <!-- JS плагінів через CDN (ЛР №10) -->
+  <!-- Спільні скрипти інтерфейсу: мобільне меню та AI-помічник -->
+  <script src="assets/js/ui.js" defer></script>
+  <!-- Бібліотеки через CDN: слайдер відгуків і текст, що друкується -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.15/swiper-bundle.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
-  <!-- Ініціалізація Swiper, Fancybox, Typed.js -->
+  <!-- Дані з data.json (відгуки) -->
+  <script src="assets/js/data.js" defer></script>
   <script src="assets/js/main.js" defer></script>
-  <!-- Калькулятор вартості навчання (ЛР №11) -->
-  <script src="assets/js/widget.js" defer></script>
-
-  <!-- Підключення скриптів один раз -->
-  <script src="assets/js/modal.js" defer></script>
-  <script src="assets/js/validation.js" defer></script>
 </body>
 </html>

@@ -1,48 +1,60 @@
 /**
  * main.js — ініціалізація JS-плагінів MathStep (ЛР №10).
- * Бібліотеки Swiper, Fancybox і Typed.js підключені через CDN в index.html.
+ * Бібліотеки Swiper, Fancybox і Typed.js підключені через CDN.
+ *
+ * Самостійна робота: відгуки тепер завантажуються з data.json (data.js),
+ * тому слайдер запускається функцією initReviewsSwiper() ПІСЛЯ того,
+ * як картки відгуків з'явилися на сторінці.
  */
-document.addEventListener("DOMContentLoaded", function () {
-  // ===== Swiper — слайдер відгуків =====
-  if (typeof Swiper !== "undefined" && document.querySelector(".reviews-swiper")) {
-    const reviewsEl = document.querySelector(".reviews-swiper");
-    const reviewsSwiper = new Swiper(reviewsEl, {
-      slidesPerView: 1,
-      spaceBetween: 24,
-      loop: true,
-      grabCursor: true,
-      keyboard: { enabled: true },
-      autoplay: {
-        delay: 3500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true, // зупинка при наведенні миші
-      },
-      pagination: {
-        el: ".reviews-pagination",
-        clickable: true,
-      },
-      navigation: {
-        nextEl: ".reviews-nav-next",
-        prevEl: ".reviews-nav-prev",
-      },
-      breakpoints: {
-        640: { slidesPerView: 2, spaceBetween: 20 },  // планшети
-        1024: { slidesPerView: 3, spaceBetween: 24 }, // десктопи
-      },
-    });
+window.MathStep = window.MathStep || {};
 
-    // Доступність (ЛР №12): зупиняємо автогортання,
-    // коли фокус з клавіатури всередині слайдера,
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    reviewsEl.addEventListener("focusin", () => reviewsSwiper.autoplay.stop());
-    reviewsEl.addEventListener("focusout", (e) => {
-      if (!reduceMotion && !reviewsEl.contains(e.relatedTarget)) reviewsSwiper.autoplay.start();
-    });
-    // і зовсім вимикаємо, якщо в системі ввімкнено «Зменшити рух».
-    if (reduceMotion) {
-      reviewsSwiper.autoplay.stop();
-    }
+// ===== Swiper — слайдер відгуків =====
+window.MathStep.initReviewsSwiper = function initReviewsSwiper() {
+  const reviewsEl = document.querySelector(".reviews-swiper");
+  // Слайдер створюємо лише один раз і лише коли в ньому вже є слайди
+  if (typeof Swiper === "undefined" || !reviewsEl || reviewsEl.swiper) return;
+  if (!reviewsEl.querySelector(".swiper-slide")) return;
+  const reviewsSwiper = new Swiper(reviewsEl, {
+    slidesPerView: 1,
+    spaceBetween: 24,
+    loop: true,
+    grabCursor: true,
+    keyboard: { enabled: true },
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true, // зупинка при наведенні миші
+    },
+    pagination: {
+      el: ".reviews-pagination",
+      clickable: true,
+    },
+    navigation: {
+      nextEl: ".reviews-nav-next",
+      prevEl: ".reviews-nav-prev",
+    },
+    breakpoints: {
+      640: { slidesPerView: 2, spaceBetween: 20 },  // планшети
+      1024: { slidesPerView: 3, spaceBetween: 24 }, // десктопи
+    },
+  });
+
+  // Доступність (ЛР №12): зупиняємо автогортання,
+  // коли фокус з клавіатури всередині слайдера,
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  reviewsEl.addEventListener("focusin", () => reviewsSwiper.autoplay.stop());
+  reviewsEl.addEventListener("focusout", (e) => {
+    if (!reduceMotion && !reviewsEl.contains(e.relatedTarget)) reviewsSwiper.autoplay.start();
+  });
+  // і зовсім вимикаємо, якщо в системі ввімкнено «Зменшити рух».
+  if (reduceMotion) {
+    reviewsSwiper.autoplay.stop();
   }
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+  // Якщо слайди вже є в HTML — запускаємо слайдер одразу
+  window.MathStep.initReviewsSwiper();
 
   // ===== Fancybox — галерея =====
   if (typeof Fancybox !== "undefined") {

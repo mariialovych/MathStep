@@ -8,6 +8,9 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+      # Автоматичне тестування: якщо перевірки не пройдено, деплой не виконується
+      - name: Run Site Tests
+        run: node tests/check-site.mjs
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
       - name: Pull Vercel Environment Information

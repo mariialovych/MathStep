@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk" class="motion-safe:scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Тема (світла/темна) застосовується ще до показу сторінки, щоб не було «спалаху» -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mathstep-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) { /* сховище недоступне — залишаємо світлу тему */ }
+    })();
+  </script>
+  <!-- Іконки Font Awesome: неблокуюче завантаження -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  </noscript>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Tailwind CSS: зібраний файл (кольори бренду вже всередині) -->
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+
+  <title>Особистий кабінет — MathStep</title>
+  <meta name="description" content="Особистий кабінет MathStep: розклад, прогрес і домашні завдання учня або список учнів викладача.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://mathstep-two.vercel.app/cabinet.html">
+  <!-- Open Graph: картка посилання в соцмережах і месенджерах -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathStep">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Особистий кабінет — MathStep">
+  <meta property="og:description" content="Особистий кабінет MathStep: розклад, прогрес і домашні завдання учня або список учнів викладача.">
+  <meta property="og:url" content="https://mathstep-two.vercel.app/cabinet.html">
+  <meta property="og:image" content="https://mathstep-two.vercel.app/assets/images/hero-illustration.png">
+  <meta property="og:image:width" content="560">
+  <meta property="og:image:height" content="448">
+  <meta property="og:image:alt" content="Учениця займається математикою онлайн з викладачем">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1B315A">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <!-- Vercel Web Analytics: анонімна статистика відвідувань без cookie.
+       Вмикається лише на опублікованому сайті (*.vercel.app), щоб локально не було помилок 404. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    if (location.hostname.endsWith('.vercel.app')) {
+      var vaScript = document.createElement('script');
+      vaScript.defer = true;
+      vaScript.src = '/_vercel/insights/script.js';
+      document.head.appendChild(vaScript);
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-white font-sans text-slate-800 antialiased selection:bg-brand-orange selection:text-white dark:bg-slate-950 dark:text-slate-200">
+
+  <!-- ======================================================== -->
+  <!-- ХЕДЕР: спільна навігація для всіх сторінок                -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm transition-all duration-200 dark:border-slate-700 dark:bg-slate-950/95">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+
+      <!-- Логотип та ШІ-кнопка -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="group flex flex-col items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="MathStep, на головну">
+          <svg class="h-9 w-auto" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="24" width="7" height="7" fill="#1B315A" />
+            <rect x="13" y="18" width="7" height="7" fill="#1B315A" />
+            <rect x="20" y="12" width="7" height="7" fill="#1B315A" />
+            <rect x="27" y="6" width="7" height="7" fill="#1B315A" />
+            <rect x="34" y="6" width="7" height="25" rx="1.5" fill="#FF6B35" />
+            <path d="M23 27H29M26 24V30" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          <span class="-mt-1 text-base font-bold tracking-tight">
+            <span class="text-brand-navy dark:text-slate-100">Math</span><span class="text-brand-orangeText dark:text-orange-400">Step</span>
+          </span>
+        </a>
+
+        <!-- Кнопка ШІ -->
+        <button id="open-ai-chat" type="button" aria-haspopup="dialog" aria-expanded="false" class="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-brand-orangeText transition-all duration-200 hover:bg-orange-100 hover:shadow-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-orange-500/40 dark:bg-orange-500/10 dark:text-orange-400 dark:hover:bg-orange-500/20">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-orange opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-orange"></span>
+          </span>
+          <i class="fa-solid fa-wand-magic-sparkles text-[10px]" aria-hidden="true"></i>
+          <span>AI Помічник</span>
+        </button>
+      </div>
+
+      <!-- Меню навігації (десктоп) -->
+      <nav class="hidden items-center md:flex" aria-label="Головне меню">
+        <ul class="flex items-center gap-4 lg:gap-8">
+          <li>
+            <a href="index.html" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:text-orange-400">
+              Головна
+            </a>
+          </li>
+          <li>
+            <a href="courses.html" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:text-orange-400">
+              Курси
+            </a>
+          </li>
+          <li>
+            <a href="about.html" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:text-orange-400">
+              Про нас
+            </a>
+          </li>
+          <li>
+            <a href="contacts.html" class="rounded px-1 py-1 text-base font-semibold text-brand-navy transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:text-orange-400">
+              Контакти
+            </a>
+          </li>
+          <li>
+            <a href="cabinet.html" aria-current="page" data-nav-cabinet class="inline-flex items-center gap-1.5 rounded px-1 py-1 text-base font-semibold text-brand-orangeText transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-orange-400 dark:hover:text-orange-400">
+              <i class="fa-solid fa-user" aria-hidden="true"></i> Кабінет
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Перемикач теми: вибір зберігається в localStorage (ui.js) -->
+        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Темна тема" title="Темна / світла тема" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-200 dark:hover:bg-slate-800">
+          <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun hidden text-amber-300 dark:inline" aria-hidden="true"></i>
+        </button>
+
+      <!-- CTA-кнопка -->
+      <a href="contacts.html#enroll" class="hidden min-h-[44px] items-center justify-center gap-2 rounded-lg bg-brand-navy px-6 py-2.5 text-base font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-navyHover hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 lg:inline-flex dark:focus-visible:ring-orange-400 dark:focus-visible:ring-offset-slate-950">
+        <span aria-hidden="true">&rarr;</span>
+        <span>Записатися на заняття</span>
+      </a>
+
+      <!-- Гамбургер для мобільних пристроїв -->
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню" class="block rounded-lg p-2 text-slate-800 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange md:hidden dark:text-slate-200 dark:hover:bg-slate-800">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      </div>
+
+    </div>
+
+    <!-- Мобільне меню -->
+    <div id="mobile-menu" class="hidden border-t border-slate-100 px-4 py-4 md:hidden dark:border-slate-800">
+      <nav aria-label="Мобільне меню" class="flex flex-col gap-3">
+        <a href="index.html" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-400">Головна</a>
+        <a href="courses.html" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-400">Курси</a>
+        <a href="about.html" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-400">Про нас</a>
+        <a href="contacts.html" class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-navy transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-orange-400">Контакти</a>
+        <a href="cabinet.html" aria-current="page" data-nav-cabinet class="mobile-nav-link rounded-md px-3 py-2 text-base font-semibold text-brand-orangeText transition-colors duration-150 hover:bg-slate-50 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-orange-400 dark:hover:bg-slate-800 dark:hover:text-orange-400"><i class="fa-solid fa-user" aria-hidden="true"></i> Кабінет</a>
+        <a href="contacts.html#enroll" class="mobile-nav-link mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-brand-navy px-5 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-navyHover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy dark:focus-visible:ring-orange-400">
+          Записатися на заняття
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Модальне вікно AI Помічника -->
+  <div id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="flex h-[520px] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
+      <!-- Шапка чату -->
+      <div class="flex items-center justify-between bg-brand-navy px-6 py-4 text-white">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-brand-orange">
+            <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2 id="ai-modal-title" class="text-base font-bold">MathStep AI Тьютор</h2>
+            <p class="text-xs text-slate-300">Відповідає на запитання про навчання</p>
+          </div>
+        </div>
+        <button id="close-ai-chat" type="button" class="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="Закрити чат">
+          <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Повідомлення -->
+      <div id="ai-messages" class="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
+        <div class="flex items-start gap-2.5">
+          <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-navy dark:bg-slate-800 dark:text-slate-100">
+            <i class="fa-solid fa-robot text-xs" aria-hidden="true"></i>
+          </div>
+          <div class="rounded-2xl rounded-tl-none bg-slate-100 p-3 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            Привіт! Я віртуальний помічник MathStep. Запитайте мене про формати занять, тривалість уроків або як обрати тариф!
+          </div>
+        </div>
+      </div>
+
+      <!-- Швидкі кнопки -->
+      <div class="flex gap-2 overflow-x-auto border-t border-slate-100 bg-slate-50 px-4 py-2 text-xs dark:border-slate-800 dark:bg-slate-900">
+        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-orange-400">
+          Як проходить перший урок?
+        </button>
+        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-orange-400">
+          Скільки триває заняття?
+        </button>
+        <button type="button" class="ai-quick-btn shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 hover:border-brand-orange hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-orange-400">
+          Які є знижки?
+        </button>
+      </div>
+
+      <!-- Поле вводу -->
+      <form id="ai-form" class="flex items-center gap-2 border-t border-slate-200 p-3 dark:border-slate-700">
+        <input id="ai-input" type="text" aria-label="Ваше запитання" placeholder="Напишіть своє запитання..." class="w-full rounded-xl placeholder:text-slate-500 border border-slate-200 px-4 py-2 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy dark:placeholder:text-slate-400 dark:border-slate-700 dark:focus:border-orange-400 dark:focus:ring-orange-400">
+        <button type="submit" aria-label="Надіслати запитання" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-orange text-brand-navy hover:bg-orange-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy dark:focus-visible:ring-orange-400">
+          <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ======================================================== -->
+    <!-- ЗАГОЛОВОК КАБІНЕТУ (вітання заповнює cabinet.js)           -->
+    <!-- ======================================================== -->
+    <section class="border-b border-slate-100 bg-slate-50/50 py-10 dark:border-slate-800 dark:bg-slate-900/40" aria-labelledby="page-title">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+        <div>
+          <p id="cabinet-role" class="text-sm font-bold text-brand-orangeText dark:text-orange-400">Особистий кабінет</p>
+          <h1 id="page-title" class="mt-1 text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl dark:text-slate-100">Особистий кабінет</h1>
+          <p id="cabinet-greeting" class="mt-2 text-base text-slate-600 dark:text-slate-300"></p>
+        </div>
+        <button id="logout-btn" type="button" class="inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 hover:border-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange md:self-auto dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-400">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Вийти
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- ВМІСТ КАБІНЕТУ: створює cabinet.js з даних data.json       -->
+    <!-- ======================================================== -->
+    <section class="bg-white py-10 dark:bg-slate-950" aria-label="Дані кабінету">
+      <div id="cabinet-root" class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8" aria-live="polite">
+        <noscript><p class="text-center text-slate-600 dark:text-slate-300">Для роботи кабінету потрібен увімкнений JavaScript.</p></noscript>
+      </div>
+    </section>
+
+  </main>
+
+    <footer class="scroll-mt-16 border-t border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Колонка 1: логотип і опис -->
+        <div class="flex flex-col items-start gap-4">
+          <a href="index.html" class="group flex flex-col items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="MathStep, на головну">
+            <svg class="h-9 w-auto" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="24" width="7" height="7" fill="#1B315A" />
+              <rect x="13" y="18" width="7" height="7" fill="#1B315A" />
+              <rect x="20" y="12" width="7" height="7" fill="#1B315A" />
+              <rect x="27" y="6" width="7" height="7" fill="#1B315A" />
+              <rect x="34" y="6" width="7" height="25" rx="1.5" fill="#FF6B35" />
+              <path d="M23 27H29M26 24V30" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <span class="-mt-1 text-base font-bold tracking-tight">
+              <span class="text-brand-navy dark:text-slate-100">Math</span><span class="text-brand-orangeText dark:text-orange-400">Step</span>
+            </span>
+          </a>
+          <p class="leading-relaxed text-slate-600 dark:text-slate-300">Онлайн-школа, де діти розуміють математику, а батьки бачать прогрес. Маленькими кроками до впевненості.</p>
+        </div>
+
+        <!-- Колонка 2: навігація -->
+        <nav aria-labelledby="footer-school">
+          <h2 id="footer-school" class="mb-4 text-base font-bold text-brand-navy dark:text-slate-100">Школа</h2>
+          <ul class="flex flex-col gap-3">
+            <li><a href="index.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Головна</a></li>
+            <li><a href="courses.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Курси</a></li>
+            <li><a href="about.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Про нас</a></li>
+            <li><a href="courses.html#tariffs" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Тарифи</a></li>
+            <li><a href="contacts.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Контакти</a></li>
+            <li><a href="cabinet.html" class="inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">Особистий кабінет</a></li>
+          </ul>
+        </nav>
+
+        <!-- Колонка 3: контакти -->
+        <div>
+          <h3 class="mb-4 text-base font-bold text-brand-navy dark:text-slate-100">На зв'язку</h3>
+          <address class="flex flex-col gap-3 not-italic">
+            <a href="tel:+380671234567" class="w-fit inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">+380 67 123 45 67</a>
+            <a href="mailto:hello@mathstep.ua" class="w-fit inline-block rounded-md py-1.5 text-slate-600 transition-colors duration-200 hover:text-brand-orangeText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:text-slate-300 dark:hover:text-orange-400">hello@mathstep.ua</a>
+            <p class="text-slate-600 dark:text-slate-300">Пн-Пт: 09:00–18:00</p>
+          </address>
+        </div>
+
+        <!-- Колонка 4: соцмережі -->
+        <nav aria-labelledby="footer-social">
+          <h2 id="footer-social" class="mb-4 text-base font-bold text-brand-navy dark:text-slate-100">Слідкуйте за нами</h2>
+          <ul class="flex flex-col gap-3">
+            <li><span class="inline-block py-1.5">Instagram</span></li>
+            <li><span class="inline-block py-1.5">Facebook</span></li>
+            <li><span class="inline-block py-1.5">YouTube</span></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <!-- Нижня смуга з копірайтом -->
+      <div class="mt-12 flex flex-col gap-4 border-t border-slate-200 pt-6 text-sm text-slate-600 md:flex-row md:items-center md:justify-between dark:border-slate-700 dark:text-slate-300">
+        <p>© 2026 MathStep. Усі права захищені.</p>
+        <ul class="flex flex-col gap-2 sm:flex-row sm:gap-6">
+          <li><span class="inline-block py-1.5">Політика конфіденційності</span></li>
+          <li><span class="inline-block py-1.5">Умови користування</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Спільні скрипти інтерфейсу: мобільне меню та AI-помічник -->
+  <script src="assets/js/ui.js" defer></script>
+  <!-- Кабінет: data.js (дані й сесія) + cabinet.js -->
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/cabinet.js" defer></script>
+</body>
+</html>

@@ -154,7 +154,7 @@ const FIELDS = [
       el = document.createElement('p');
       el.id = errorId;
       el.setAttribute('role', 'alert');
-      el.className = 'mt-1.5 hidden text-sm text-red-700';
+      el.className = 'mt-1.5 hidden text-sm text-red-700 dark:text-red-300';
 
       const anchor = field.type === 'checkbox' ? field.closest('label') || field : field;
       anchor.insertAdjacentElement('afterend', el);
