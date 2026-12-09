@@ -132,3 +132,20 @@ themeBtn?.addEventListener('click', () => {
 });
 
 syncThemeButton();
+
+// 4. Карта Google: завантажується лише після натискання «Показати карту»
+//    (до цього сторінка не звертається до Google і не отримує сторонніх cookie).
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-map-show]');
+  if (!button) return;
+  const box = button.closest('[data-map-src]');
+  const src = box.dataset.mapSrc;
+  if (!src.startsWith('https://www.google.com/maps/embed')) return; // лише карти Google
+
+  const iframe = document.createElement('iframe');
+  iframe.className = 'h-full w-full border-0';
+  iframe.src = src;
+  iframe.title = 'Регіон обслуговування онлайн-школи MathStep';
+  iframe.referrerPolicy = 'no-referrer-when-downgrade';
+  box.replaceChildren(iframe);
+});

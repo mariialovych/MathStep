@@ -285,13 +285,14 @@
 
         <!-- Правий блок: Загальна карта міста (без конкретної вулиці) -->
         <div class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700">
-          <iframe 
-            class="w-full h-full border-0" 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d164624.49883196307!2d23.908053748286906!3d49.83268864703816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add7172089a81%3A0x280e551e1837016!2z0JvRjNCy0ZbQssComC3QvtCx0Lsu!5e0!3m2!1suk!2sua!4v1700000000000!5m2!1suk!2sua" 
-            title="Регіон обслуговування онлайн-школи MathStep" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
+          <!-- Карта завантажується лише після натискання (фасад): без сторонніх cookie на старті -->
+          <div class="absolute inset-0" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d164624.49883196307!2d23.908053748286906!3d49.83268864703816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add7172089a81%3A0x280e551e1837016!2z0JvRjNCy0ZbQssComC3QvtCx0Lsu!5e0!3m2!1suk!2sua!4v1700000000000!5m2!1suk!2sua">
+            <button type="button" data-map-show class="flex h-full w-full flex-col items-center justify-center gap-3 bg-slate-100 text-brand-navy hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-orange dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+              <i class="fa-solid fa-map-location-dot text-4xl text-brand-orangeText dark:text-orange-400" aria-hidden="true"></i>
+              <span class="text-base font-semibold">Показати карту</span>
+              <span class="text-xs text-slate-600 dark:text-slate-300">Завантажиться Google Maps</span>
+            </button>
+          </div>
           
           <!-- Плаваючий бейдж поверх карты -->
           <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-sm p-3 rounded-xl shadow-md border border-slate-200 text-xs text-center font-medium text-brand-navy dark:bg-slate-900/90 dark:border-slate-700 dark:text-slate-100">

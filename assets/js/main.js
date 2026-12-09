@@ -95,3 +95,23 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
+
+// ===== Відео YouTube: завантаження лише після натискання (фасад) =====
+// Поки користувач не натиснув «▶», показуємо лише картинку-превʼю,
+// тому сторінка не завантажує важкий плеєр і не отримує сторонніх cookie.
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-video-play]");
+  if (!button) return;
+  const box = button.closest("[data-video-id]");
+  const id = box.dataset.videoId;
+  if (!/^[\w-]{11}$/.test(id)) return; // перевірка ID відео
+
+  const iframe = document.createElement("iframe");
+  iframe.className = "h-full w-full border-0";
+  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+  iframe.title = "Відеопрезентація онлайн-уроку в MathStep";
+  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+  box.replaceChildren(iframe);
+  iframe.focus();
+});
