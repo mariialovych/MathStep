@@ -203,7 +203,7 @@
 
       <!-- Поле вводу -->
       <form id="ai-form" class="flex items-center gap-2 border-t border-slate-200 p-3 dark:border-slate-700">
-        <input id="ai-input" type="text" aria-label="Ваше запитання" placeholder="Напишіть своє запитання..." class="w-full rounded-xl placeholder:text-slate-500 border border-slate-200 px-4 py-2 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy dark:placeholder:text-slate-400 dark:border-slate-700 dark:focus:border-orange-400 dark:focus:ring-orange-400">
+        <input id="ai-input" type="text" aria-label="Ваше запитання" placeholder="Напишіть своє запитання..." class="w-full rounded-xl bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-100 placeholder:text-slate-500 border border-slate-200 px-4 py-2 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy dark:placeholder:text-slate-400 dark:border-slate-700 dark:focus:border-orange-400 dark:focus:ring-orange-400">
         <button type="submit" aria-label="Надіслати запитання" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-orange text-brand-navy hover:bg-orange-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy dark:focus-visible:ring-orange-400">
           <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
         </button>
@@ -226,14 +226,39 @@
           </ol>
         </nav>
         <h1 id="page-title" class="mt-4 text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl dark:text-slate-100">Курси та тарифи</h1>
-        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">Оберіть формат навчання, порівняйте тарифи й розрахуйте вартість курсу з урахуванням знижки.</p>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">Пройдіть короткий квіз, порівняйте тарифи й розрахуйте вартість курсу з урахуванням знижки.</p>
         <nav aria-label="Розділи сторінки" class="mt-6">
           <ul class="flex flex-wrap gap-3 text-sm font-semibold">
+            <li><a href="#quiz" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-4 text-brand-navy hover:border-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-400">Підбір курсу</a></li>
             <li><a href="#courses" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-4 text-brand-navy hover:border-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-400">Напрями</a></li>
             <li><a href="#tariffs" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-4 text-brand-navy hover:border-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-400">Тарифи</a></li>
             <li><a href="#calculator" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-4 text-brand-navy hover:border-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-400">Калькулятор</a></li>
           </ul>
         </nav>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- КВІЗ «ПІДБІР КУРСУ» (#quiz): питання з data.json, логіка в quiz.js -->
+    <!-- ======================================================== -->
+    <section id="quiz" class="scroll-mt-16 border-b border-slate-100 bg-white py-16 dark:border-slate-800 dark:bg-slate-950" aria-labelledby="quiz-title">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <p class="text-sm font-bold text-brand-orangeText dark:text-orange-400">— Підбір курсу за 1 хвилину</p>
+        <h2 id="quiz-title" class="mt-1 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl dark:text-slate-100">Який курс підійде вашій дитині?</h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300">Дайте відповідь на 4 запитання — ми порадимо тариф, напрям і тривалість навчання, а потім розрахуємо вартість.</p>
+
+        <form id="quiz-form" novalidate class="mt-8 rounded-3xl border border-slate-200 bg-slate-50/50 p-6 md:p-8 dark:border-slate-700 dark:bg-slate-900/40">
+          <div id="quiz-questions" aria-live="polite">
+            <p class="text-slate-500 dark:text-slate-400">Завантажуємо запитання…</p>
+          </div>
+          <p id="quiz-error" hidden role="alert" class="mt-5 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700 dark:bg-red-950/40 dark:text-red-300"></p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button type="submit" disabled class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-navy px-6 text-base font-bold text-white shadow-sm transition hover:bg-brand-navyHover disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">Отримати рекомендацію</button>
+            <button type="reset" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-base font-semibold text-slate-700 hover:border-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-400">Почати знову</button>
+          </div>
+        </form>
+
+        <div id="quiz-result" hidden tabindex="-1" aria-live="polite" class="mt-6 focus:outline-none"></div>
       </div>
     </section>
 
@@ -549,6 +574,8 @@
   <script src="assets/js/ui.js" defer></script>
   <!-- Дані з data.json (тарифи) -->
   <script src="assets/js/data.js" defer></script>
+  <!-- Квіз «Підбір курсу» -->
+  <script src="assets/js/quiz.js" defer></script>
   <!-- Калькулятор вартості навчання -->
   <script src="assets/js/widget.js" defer></script>
 </body>

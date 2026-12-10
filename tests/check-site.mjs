@@ -61,6 +61,7 @@ try {
   check(Array.isArray(data.tariffs) && data.tariffs.length >= 1, 'data.json: немає тарифів');
   check(Array.isArray(data.reviews) && data.reviews.length >= 1, 'data.json: немає відгуків');
   check(data.cabinet && data.cabinet.student && data.cabinet.teacher, 'data.json: немає даних кабінету');
+  check(data.quiz && Array.isArray(data.quiz.questions) && data.quiz.questions.every((q) => q.options.length >= 2), 'data.json: некоректний квіз');
   for (const t of data.tariffs || []) {
     check(Number.isFinite(t.price) && t.price > 0, `data.json: некоректна ціна тарифу ${t.id}`);
   }
